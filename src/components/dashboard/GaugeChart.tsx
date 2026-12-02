@@ -2,6 +2,7 @@ import { colorHexFromPercent, formatarPercentual, statusTexto } from "@/lib/dash
 
 interface Props {
   pct: number;
+  rotuloMeta: "Meta" | "Desafio";
 }
 
 const START = -90; // graus, semicírculo da esquerda
@@ -19,7 +20,7 @@ function arcPath(cx: number, cy: number, r: number, startA: number, endA: number
   return `M ${s.x} ${s.y} A ${r} ${r} 0 ${large} 1 ${e.x} ${e.y}`;
 }
 
-export function GaugeChart({ pct }: Props) {
+export function GaugeChart({ pct, rotuloMeta }: Props) {
   const w = 400;
   const h = 230;
   const cx = w / 2;
@@ -72,7 +73,7 @@ export function GaugeChart({ pct }: Props) {
         <span className="font-display text-5xl font-extrabold glow-text" style={{ color }}>
           {formatarPercentual(pct, 2)}
         </span>
-        <span className="text-sm text-muted-foreground">{statusTexto(pct, "mensal")}</span>
+        <span className="text-sm text-muted-foreground">{statusTexto(pct, "mensal", rotuloMeta)}</span>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import {
   getMetasDoMes,
   getPeriodo,
+  getRotuloMeta,
   hasPeriodoCustom,
   INICIO_GRAFICO_POR_MES,
   mesToIndex,
@@ -48,6 +49,7 @@ export interface PlanoRow {
 
 export interface Metrics {
   isSimulated: boolean;
+  rotuloMeta: "Meta" | "Desafio";
   // Mensal
   desafioMensal: number;
   realizadoMes: number;
@@ -111,6 +113,7 @@ export function makeSimulated(metas: MetaMensal): Metrics {
   const faltaMensal = Math.max(0, desafioMensal - realizadoMes);
   return {
     isSimulated: true,
+    rotuloMeta: "Desafio",
     desafioMensal,
     realizadoMes,
     pctMensal: (realizadoMes / desafioMensal) * 100,
@@ -232,6 +235,7 @@ export function computeMetrics(allRows: SaleRow[], filters: Filters): Metrics {
   const now = new Date();
   const y = Number(filters.ano) || now.getFullYear();
   const m = mesToIndex(filters.mes);
+  const rotuloMeta = getRotuloMeta(y, m);
   const totalDays = new Date(y, m + 1, 0).getDate();
 
   // Período efetivo do mês (pode diferir do mês civil, ex.: Set/2026 até 03/10).
@@ -384,6 +388,7 @@ export function computeMetrics(allRows: SaleRow[], filters: Filters): Metrics {
 
   return {
     isSimulated: false,
+    rotuloMeta,
     desafioMensal,
     realizadoMes,
     pctMensal,

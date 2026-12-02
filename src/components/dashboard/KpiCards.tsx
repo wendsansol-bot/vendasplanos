@@ -60,13 +60,17 @@ function Card({
 }
 
 export function KpiCards({ m }: { m: Metrics }) {
+  const nome = m.rotuloMeta;
+  const artigoMeta = nome === "Meta" ? "a meta" : "o desafio";
+  const escopoDiario = nome === "Meta" ? "diária" : "diário";
+
   return (
     <div className="grid h-full grid-cols-4 gap-4">
-      {/* Desafio Mensal */}
-      <Card accent="blue" icon={<Target size={18} />} title="Desafio Mensal">
+      {/* Meta/Desafio Mensal */}
+      <Card accent="blue" icon={<Target size={18} />} title={`${nome} Mensal`}>
         <div className="flex flex-1 items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs text-muted-foreground">Desafio</p>
+            <p className="text-xs text-muted-foreground">{nome}</p>
             <p className="font-display text-2xl font-bold leading-tight">{formatarMoeda(m.desafioMensal)}</p>
             <p className="mt-2 text-xs text-muted-foreground">Realizado</p>
             <p className="font-display text-2xl font-bold leading-tight" style={{ color: "var(--blue)" }}>
@@ -77,16 +81,16 @@ export function KpiCards({ m }: { m: Metrics }) {
         </div>
         <Bar pct={m.pctMensal} />
         <p className="mt-2 text-xs">
-          <span className="text-muted-foreground">Falta para o desafio: </span>
+          <span className="text-muted-foreground">Falta para {artigoMeta}: </span>
           <span className="font-semibold">{formatarMoeda(m.faltaMensal)}</span>
         </p>
       </Card>
 
-      {/* Desafio Semanal */}
-      <Card accent="green" icon={<CalendarRange size={18} />} title="Desafio Semanal">
+      {/* Meta/Desafio Semanal */}
+      <Card accent="green" icon={<CalendarRange size={18} />} title={`${nome} Semanal`}>
         <div className="flex flex-1 items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs text-muted-foreground">Desafio</p>
+            <p className="text-xs text-muted-foreground">{nome}</p>
             <p className="font-display text-2xl font-bold leading-tight">{formatarMoeda(m.desafioSemanal)}</p>
             <p className="mt-2 text-xs text-muted-foreground">Realizado</p>
             <p className="font-display text-2xl font-bold leading-tight" style={{ color: "var(--green)" }}>
@@ -104,14 +108,14 @@ export function KpiCards({ m }: { m: Metrics }) {
           </span>
           <span className="font-semibold">{formatarMoeda(m.faltaSemanal > 0 ? m.faltaSemanal : m.realizadoSemana - m.desafioSemanal)}</span>
         </div>
-        <StatusLine pct={m.pctSemanal} escopo="semanal" />
+        <StatusLine pct={m.pctSemanal} escopo="semanal" rotulo={nome} />
       </Card>
 
-      {/* Desafio Diário */}
-      <Card accent="orange" icon={<CalendarDays size={18} />} title="Desafio Diário">
+      {/* Meta/Desafio Diário */}
+      <Card accent="orange" icon={<CalendarDays size={18} />} title={`${nome} ${nome === "Meta" ? "Diária" : "Diário"}`}>
         <div className="flex flex-1 items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs text-muted-foreground">Desafio diário (6 dias)</p>
+            <p className="text-xs text-muted-foreground">{nome} {nome === "Meta" ? "diária" : "diário"} (6 dias)</p>
             <p className="font-display text-2xl font-bold leading-tight">{formatarMoeda(m.desafioDiario)}</p>
             <p className="mt-2 text-xs text-muted-foreground">Realizado hoje</p>
             <p className="font-display text-2xl font-bold leading-tight" style={{ color: "var(--orange)" }}>
@@ -128,7 +132,7 @@ export function KpiCards({ m }: { m: Metrics }) {
           }}
         >
           {m.difDiario >= 0 ? "+" : "-"}
-          {formatarMoeda(Math.abs(m.difDiario))} ({statusTexto(m.pctDiario, "diário")})
+          {formatarMoeda(Math.abs(m.difDiario))} ({statusTexto(m.pctDiario, escopoDiario, nome)})
         </div>
       </Card>
 
@@ -157,7 +161,7 @@ export function KpiCards({ m }: { m: Metrics }) {
             <p className="font-display text-lg font-bold leading-tight" style={{ color: "var(--purple)" }}>
               {formatarMoeda(m.necessarioPorDia)}/dia
             </p>
-            <p className="text-[10px] leading-tight text-muted-foreground">para bater o desafio</p>
+            <p className="text-[10px] leading-tight text-muted-foreground">para bater {artigoMeta}</p>
           </div>
         </div>
       </Card>
@@ -183,10 +187,18 @@ function Bar({ pct }: { pct: number }) {
   );
 }
 
-function StatusLine({ pct, escopo }: { pct: number; escopo: string }) {
+function StatusLine({
+  pct,
+  escopo,
+  rotulo,
+}: {
+  pct: number;
+  escopo: string;
+  rotulo: Metrics["rotuloMeta"];
+}) {
   return (
     <p className="mt-2 text-[11px]" style={{ color: colorHexFromPercent(pct) }}>
-      {statusTexto(pct, escopo)} · {formatarPercentual(pct)} atingido
+      {statusTexto(pct, escopo, rotulo)} · {formatarPercentual(pct)} atingido
     </p>
   );
 }

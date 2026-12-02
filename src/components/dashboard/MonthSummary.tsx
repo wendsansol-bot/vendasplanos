@@ -8,7 +8,7 @@ import type { Metrics } from "@/lib/metrics";
 
 export function MonthSummary({ m }: { m: Metrics }) {
   const rows = [
-    { icon: <Target size={16} />, label: "Desafio mensal", value: formatarMoeda(m.desafioMensal) },
+    { icon: <Target size={16} />, label: `${m.rotuloMeta} mensal`, value: formatarMoeda(m.desafioMensal) },
     {
       icon: <Wallet size={16} />,
       label: "Realizado no mês",

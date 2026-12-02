@@ -10,7 +10,7 @@ import {
   YAxis,
 } from "recharts";
 import { formatarMoeda } from "@/lib/dashboard";
-import type { AccumPoint } from "@/lib/metrics";
+import type { AccumPoint, Metrics } from "@/lib/metrics";
 
 const GREEN = "#35c94a";
 const GRID = "rgba(255,255,255,0.07)";
@@ -29,10 +29,17 @@ function CustomTooltip({ active, payload, label }: any) {
   );
 }
 
-export function AccumulatedChart({ data }: { data: AccumPoint[] }) {
+export function AccumulatedChart({
+  data,
+  rotuloMeta,
+}: {
+  data: AccumPoint[];
+  rotuloMeta: Metrics["rotuloMeta"];
+}) {
   const hojeDia = data.find((d) => d.hoje)?.dia;
   const lastReal = [...data].reverse().find((d) => d.realizado != null);
   const lastMeta = data[data.length - 1];
+  const metaAcumuladaLabel = rotuloMeta === "Meta" ? "Meta acumulada" : "Desafio acumulado";
 
   return (
     <div className="flex h-full flex-col">
@@ -42,7 +49,7 @@ export function AccumulatedChart({ data }: { data: AccumPoint[] }) {
         </h3>
         <div className="ml-auto flex items-center gap-4 text-xs text-muted-foreground">
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-0.5 w-5 border-t-2 border-dashed border-muted-foreground" /> Desafio acumulado
+            <span className="inline-block h-0.5 w-5 border-t-2 border-dashed border-muted-foreground" /> {metaAcumuladaLabel}
           </span>
           <span className="flex items-center gap-1.5">
             <span className="inline-block h-0.5 w-5 rounded" style={{ background: GREEN }} /> Realizado acumulado
@@ -90,7 +97,7 @@ export function AccumulatedChart({ data }: { data: AccumPoint[] }) {
             <Line
               type="monotone"
               dataKey="meta"
-              name="Desafio acumulado"
+              name={metaAcumuladaLabel}
               stroke="#aeb9cc"
               strokeWidth={2}
               strokeDasharray="6 5"
@@ -120,7 +127,7 @@ export function AccumulatedChart({ data }: { data: AccumPoint[] }) {
       </div>
       <div className="flex justify-end pr-2 text-xs">
         <span className="text-muted-foreground">
-          Desafio final:{" "}
+          {rotuloMeta} final:{" "}
           <span className="font-semibold text-foreground">
             {new Intl.NumberFormat("pt-BR").format(lastMeta?.meta ?? 0)}
           </span>

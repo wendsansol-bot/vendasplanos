@@ -47,6 +47,7 @@ export const METAS_POR_MES: Record<string, { mensal: number; semanal: number }> 
   "2026-09": { mensal: 40000, semanal: 10000 }, // Setembro/2026
   "2026-10": { mensal: 40000, semanal: 10000 }, // Outubro/2026
   "2026-11": { mensal: 40000, semanal: 10000 }, // Novembro/2026
+  "2026-12": { mensal: 30000, semanal: 7500 }, // Dezembro/2026
 };
 
 // Meta padrão usada quando o mês selecionado não estiver configurado acima.
@@ -110,6 +111,12 @@ export const SEMANAS_POR_MES: Record<string, SemanaConfig[]> = {
     { label: "Semana 3", start: [10, 16], end: [10, 21] },
     { label: "Semana 4", start: [10, 23], end: [10, 30] },
   ],
+  "2026-12": [
+    { label: "Semana 1", start: [11, 1], end: [11, 6] },
+    { label: "Semana 2", start: [11, 7], end: [11, 13] },
+    { label: "Semana 3", start: [11, 14], end: [11, 20] },
+    { label: "Semana 4", start: [11, 21], end: [11, 31] },
+  ],
 };
 
 /**
@@ -120,6 +127,7 @@ export const INICIO_GRAFICO_POR_MES: Record<string, number> = {
   "2026-08": 3,
   "2026-10": 5,
   "2026-11": 3,
+  "2026-12": 1,
 };
 
 /**
@@ -237,12 +245,23 @@ export function colorHexFromPercent(pct: number): string {
   return COLOR_HEX[statusFromPercent(pct)];
 }
 
-/** Texto padrão de acima/abaixo do desafio. */
-export function statusTexto(pct: number, escopo: string): string {
+/** Retorna a nomenclatura de acompanhamento usada no mês informado. */
+export function getRotuloMeta(ano: number, mes0: number): "Meta" | "Desafio" {
+  return ano === 2026 && mes0 === 11 ? "Meta" : "Desafio";
+}
+
+/** Texto padrão de acima/abaixo da meta ou desafio. */
+export function statusTexto(
+  pct: number,
+  escopo: string,
+  rotulo: "Meta" | "Desafio" = "Desafio",
+): string {
   const rounded = Math.round(pct);
-  if (rounded === 100) return "Desafio atingido";
-  if (rounded < 100) return `${100 - rounded}% abaixo do desafio ${escopo}`;
-  return `${rounded - 100}% acima do desafio ${escopo}`;
+  const feminino = rotulo === "Meta";
+  if (rounded === 100) return `${rotulo} atingid${feminino ? "a" : "o"}`;
+  const artigo = feminino ? "da" : "do";
+  if (rounded < 100) return `${100 - rounded}% abaixo ${artigo} ${rotulo.toLowerCase()} ${escopo}`;
+  return `${rounded - 100}% acima ${artigo} ${rotulo.toLowerCase()} ${escopo}`;
 }
 
 /* ------------------------------ Parsing ------------------------------ */

@@ -1,7 +1,13 @@
 import { colorHexFromPercent, formatarMoeda, formatarPercentual } from "@/lib/dashboard";
-import type { WeekRow } from "@/lib/metrics";
+import type { Metrics, WeekRow } from "@/lib/metrics";
 
-export function WeeklyTable({ semanas }: { semanas: WeekRow[] }) {
+export function WeeklyTable({
+  semanas,
+  rotuloMeta,
+}: {
+  semanas: WeekRow[];
+  rotuloMeta: Metrics["rotuloMeta"];
+}) {
   return (
     <div className="flex h-full flex-col">
       <h3 className="mb-3 font-display text-base font-bold uppercase tracking-wide">
@@ -13,9 +19,9 @@ export function WeeklyTable({ semanas }: { semanas: WeekRow[] }) {
             <tr className="text-left text-xs uppercase text-muted-foreground">
               <th className="pb-2 font-medium">Semana</th>
               <th className="pb-2 font-medium">Período</th>
-              <th className="pb-2 text-right font-medium">Desafio</th>
+              <th className="pb-2 text-right font-medium">{rotuloMeta}</th>
               <th className="pb-2 text-right font-medium">Realizado</th>
-              <th className="pb-2 text-right font-medium">% Desafio</th>
+              <th className="pb-2 text-right font-medium">% {rotuloMeta}</th>
             </tr>
           </thead>
           <tbody>

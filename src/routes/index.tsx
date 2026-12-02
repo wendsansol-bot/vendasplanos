@@ -122,14 +122,14 @@ function Dashboard() {
 
       <section className="grid min-h-0 flex-1 grid-cols-[1.62fr_1fr] gap-3">
         <Panel>
-          <AccumulatedChart data={metrics.acumulado} />
+          <AccumulatedChart data={metrics.acumulado} rotuloMeta={metrics.rotuloMeta} />
         </Panel>
         <Panel className="flex flex-col">
           <h3 className="mb-1 font-display text-base font-bold uppercase tracking-wide">
-            Velocímetro do Desafio (Mensal)
+            Velocímetro {metrics.rotuloMeta === "Meta" ? "da Meta" : "do Desafio"} (Mensal)
           </h3>
           <div className="min-h-0 flex-1">
-            <GaugeChart pct={metrics.pctMensal} />
+            <GaugeChart pct={metrics.pctMensal} rotuloMeta={metrics.rotuloMeta} />
           </div>
         </Panel>
       </section>
@@ -139,7 +139,7 @@ function Dashboard() {
           <PlanoRanking planos={metrics.planos} />
         </Panel>
         <Panel>
-          <WeeklyTable semanas={metrics.semanas} />
+          <WeeklyTable semanas={metrics.semanas} rotuloMeta={metrics.rotuloMeta} />
         </Panel>
         <Panel>
           <MonthSummary m={metrics} />
